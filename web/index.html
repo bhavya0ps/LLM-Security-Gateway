@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Security Gateway</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="shield">S</span><div><strong>LLM Security Gateway</strong><small>2026 · Defensive evaluation lab</small></div></div><div class="health" id="health">Checking service…</div></header>
+<main>
+   <section class="hero"><div><p class="eyebrow">SECURITY WORKSPACE</p><h1>Gateway console</h1><p>Test the protected knowledge assistant, inspect security decisions and review metadata-only audit records.</p></div><a href="/docs" target="_blank" rel="noopener">API documentation ↗</a></section>
+   <div class="layout">
+     <section class="panel auth"><div class="panel-heading"><h2>Authentication</h2></div>
+       <p>Sign in with credentials from your local .env file.</p>
+       <form id="login-form">
+         <label for="username">Account</label><select id="username"><option>user</option><option>auditor</option><option>admin</option></select>
+         <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required maxlength="256">
+         <button type="submit" id="login">Sign in</button>
+       </form>
+       <div id="session" aria-live="polite" class="notice">Not signed in</div>
+       <button id="logout" class="secondary" disabled>Sign out</button>
+       <hr>
+       <h3>Permissions</h3><ul class="permissions"><li><b>User</b><span>Chat</span></li><li><b>Auditor</b><span>Audit logs</span></li><li><b>Admin</b><span>Chat, audit, policy</span></li></ul>
+       <p class="small">Access is enforced by the API, not the interface.</p>
+     </section>
+     <section class="panel"><div class="panel-heading"><h2>Protected chat</h2><span class="tag">JWT + guardrails</span></div>
+       <form id="chat-form"><label for="prompt">Message</label><textarea id="prompt" required maxlength="4000" rows="5" placeholder="What are your support office hours?"></textarea>
+       <label class="check"><input type="checkbox" id="rag" checked> Retrieve authorized knowledge</label><div class="actions"><button id="send" type="submit" disabled>Send through gateway</button><button class="secondary" type="button" id="sample">Use sample question</button></div></form>
+       <div class="result" aria-live="polite"><div class="result-top"><h3>Response</h3><span id="decision" class="tag muted">Awaiting request</span></div><p class="answer" id="answer">The gateway response will appear here.</p><dl id="metadata"><dt>Reason</dt><dd id="reason">—</dd><dt>PII redactions</dt><dd id="pii">—</dd><dt>Remaining quota</dt><dd id="quota">—</dd><dt>Sources</dt><dd id="sources">—</dd><dt>Request ID</dt><dd id="request-id">—</dd></dl></div>
+     </section>
+   </div>
+   <section class="panel audit"><div class="panel-heading"><div><h2>Audit events</h2><p>Only authorized auditors and administrators can view audit records.</p></div><button class="secondary" id="refresh" disabled>Refresh</button></div><div id="audit-status" class="notice" aria-live="polite">Sign in as auditor or admin.</div><div class="table-scroll"><table><thead><tr><th>Time (UTC)</th><th>Principal</th><th>Action</th><th>Decision</th><th>Reason</th><th>HTTP</th><th>PII</th><th>ms</th></tr></thead><tbody id="events"></tbody></table></div></section>
+   <section class="panel policy"><div class="panel-heading"><h2>Gateway policy</h2><button class="secondary" id="policy-btn" disabled>View policy</button></div><pre id="policy">Administrator access required.</pre></section>
+</main>
+<footer>Local authorized testing only · The default model is a deterministic demonstration fixture, not a trained LLM.</footer>
+</body></html>

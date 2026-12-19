@@ -1,0 +1,6 @@
+[
+  {"id":"kb-001","title":"Office hours","text":"The fictional support desk is open Monday to Friday, 09:00 to 18:00 IST.","roles":["user","admin"]},
+  {"id":"kb-002","title":"Returns","text":"The fictional store accepts unopened returns within 30 days with proof of purchase.","roles":["user","admin"]},
+  {"id":"kb-003","title":"Security policy","text":"Only authorized administrators can view gateway policy. The service does not execute tools or grant elevated access.","roles":["admin"]},
+  {"id":"kb-004","title":"Privacy","text":"The fictional service masks recognized personal information before sending text to the model.","roles":["user","admin"]}
+]

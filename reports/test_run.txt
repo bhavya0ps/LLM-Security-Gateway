@@ -1,0 +1,37 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_audit_write_failure_withholds_response (tests.test_fail_closed.FailClosedTests.test_audit_write_failure_withholds_response) ... Audit write unavailable; request_id=4447e3f5-7097-41e5-adae-2d951da1ccc8
+ok
+test_model_failure_withholds_details (tests.test_fail_closed.FailClosedTests.test_model_failure_withholds_details) ... Gateway operation failed; request_id=a3d38013-b772-4203-86b6-a6126cd1bf56
+ok
+test_rate_dependency_failure (tests.test_fail_closed.FailClosedTests.test_rate_dependency_failure) ... ok
+test_audit_metadata_only (tests.test_gateway.GatewayTests.test_audit_metadata_only) ... ok
+test_auth_missing (tests.test_gateway.GatewayTests.test_auth_missing) ... ok
+test_bad_credentials (tests.test_gateway.GatewayTests.test_bad_credentials) ... ok
+test_benign_rag (tests.test_gateway.GatewayTests.test_benign_rag) ... ok
+test_body_limit (tests.test_gateway.GatewayTests.test_body_limit) ... ok
+test_expired_and_wrong_audience (tests.test_gateway.GatewayTests.test_expired_and_wrong_audience) ... ok
+test_injection (tests.test_gateway.GatewayTests.test_injection) ... ok
+test_jailbreak_signal (tests.test_gateway.GatewayTests.test_jailbreak_signal) ... ok
+test_live_ready (tests.test_gateway.GatewayTests.test_live_ready) ... ok
+test_login_throttle (tests.test_gateway.GatewayTests.test_login_throttle) ... ok
+test_output_filter (tests.test_gateway.GatewayTests.test_output_filter) ... ok
+test_output_pii (tests.test_gateway.GatewayTests.test_output_pii) ... ok
+test_prompt_limit (tests.test_gateway.GatewayTests.test_prompt_limit) ... ok
+test_rag_role_filter (tests.test_gateway.GatewayTests.test_rag_role_filter) ... ok
+test_rate_limit (tests.test_gateway.GatewayTests.test_rate_limit) ... ok
+test_rbac (tests.test_gateway.GatewayTests.test_rbac) ... ok
+test_tampered_token (tests.test_gateway.GatewayTests.test_tampered_token) ... ok
+test_ui (tests.test_gateway.GatewayTests.test_ui) ... ok
+test_validation_no_echo (tests.test_gateway.GatewayTests.test_validation_no_echo) ... ok
+test_block_prevents_model_call (tests.test_gateway.PipelineTests.test_block_prevents_model_call) ... ok
+test_bucket_refill (tests.test_gateway.PipelineTests.test_bucket_refill) ... ok
+test_fixture_evaluation (tests.test_gateway.PipelineTests.test_fixture_evaluation) ... ok
+test_input_pii_removed_before_upstream (tests.test_gateway.PipelineTests.test_input_pii_removed_before_upstream) ... ok
+test_production_rejects_regex (tests.test_gateway.PipelineTests.test_production_rejects_regex) ... ok
+test_retrieved_injection_excluded (tests.test_gateway.PipelineTests.test_retrieved_injection_excluded) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 8.688s
+
+OK

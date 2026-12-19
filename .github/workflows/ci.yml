@@ -1,0 +1,26 @@
+name: Gateway tests
+on: [push, pull_request]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-core.txt
+      - run: python -m unittest discover -v
+      - run: python -m redteam.evaluate
+  service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-core.txt
+      - run: python tools/setup_env.py
+      - run: docker compose up --build --wait --wait-timeout 300
+      - run: python tools/service_smoke.py
+      - if: always()
+        run: docker compose down -v

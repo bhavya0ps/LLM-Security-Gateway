@@ -11,6 +11,23 @@ trained LLM. The project is not production-ready and does not claim to defeat
 arbitrary jailbreaks. Only use on systems you own or have authorization to test.
 Use fictional data, not real personal or confidential information.
 
+## System architecture
+
+![LLM security gateway and defensive red-team evaluation architecture](docs/01_LLM_Security_Gateway_Architecture.png)
+
+[Editable Draw.io architecture](docs/01_LLM_Security_Gateway_Architecture.drawio) ·
+[Detailed architecture notes](docs/ARCHITECTURE.md)
+
+The gateway validates and authorizes requests before sending them through the
+Redis token bucket, prompt guardrails, PII redaction and role-filtered retrieval.
+The local model adapter generates a response, which is filtered before a
+metadata-only audit is committed to PostgreSQL. Denied requests are audited
+without triggering inference. The separate evaluation track covers controlled
+fixtures and the optional authorized garak, Postman, ZAP and Burp workflows.
+
+The diagram represents the full service profile; the default mock and offline
+demo have the limitations described below.
+
 ## Start here (recommended: Docker)
 
 Requirements: Docker Desktop or Docker Engine with Compose v2, Python 3.12,
